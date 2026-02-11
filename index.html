@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rose</title><style>
+body{
+margin:0;
+background:radial-gradient(circle at top,#0f172a,#020617);
+font-family:Segoe UI, Arial;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* center container */
+#stage{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:95%;
+}
+
+/* -------- Gift Cube -------- */
+.cube{
+width:140px;
+height:140px;
+margin:auto;
+transform-style:preserve-3d;
+animation:spin 6s linear infinite;
+cursor:pointer;
+}
+
+.face{
+position:absolute;
+width:140px;
+height:140px;
+background:linear-gradient(45deg,#ff2e63,#ff7aa2);
+border:3px solid white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+font-weight:bold;
+}
+
+.front{transform:translateZ(70px);}
+.back{transform:rotateY(180deg) translateZ(70px);}
+.left{transform:rotateY(-90deg) translateZ(70px);}
+.right{transform:rotateY(90deg) translateZ(70px);}
+.top{transform:rotateX(90deg) translateZ(70px);}
+.bottom{transform:rotateX(-90deg) translateZ(70px);}
+
+@keyframes spin{
+from{transform:rotateX(0) rotateY(0);}
+to{transform:rotateX(360deg) rotateY(360deg);}
+}
+
+/* -------- BIG TEXT SCREENS -------- */
+.fullText{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(.7);
+font-weight:900;
+letter-spacing:8px;
+opacity:0;
+transition:all 1s ease;
+width:100%;
+}
+
+.showText{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+
+#happyBanner{
+font-size:8vw;
+color:#00ff99;
+text-shadow:0 0 25px #00ff99;
+}
+
+#roseBanner{
+font-size:10vw;
+color:#ff3b3b;
+text-shadow:0 0 25px #ff3b3b;
+}
+
+/* -------- normal message -------- */
+#message{
+font-size:32px;
+margin-top:15px;
+opacity:0;
+transition:1s;
+}
+
+/* -------- images -------- */
+img{
+max-width:260px;
+border-radius:16px;
+box-shadow:0 0 25px rgba(255,255,255,.6);
+opacity:0;
+transform:scale(.6);
+transition:all 1.2s;
+margin-top:25px;
+}
+
+img.show{
+opacity:1;
+transform:scale(1);
+}
+
+/* final text */
+#final{
+font-size:48px;
+margin-top:10px;
+color:#ffb3d9;
+opacity:0;
+transition:1.5s;
+}
+
+/* confetti */
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(720deg);}
+}
+</style></head><body><div id="stage"><div id="cube" class="cube">
+<div class="face front">OPEN 🎁</div>
+<div class="face back">🎂</div>
+<div class="face left">🌹</div>
+<div class="face right">🎉</div>
+<div class="face top">😊</div>
+<div class="face bottom">💖</div>
+</div><div id="message"></div><img id="rose" src="rose.webp">
+<img id="cake" src="cake.webp">
+<img id="girl" src="rosee.jpeg"><div id="final">Birthday Girl 💕</div></div><!-- FULLSCREEN TEXTS --><div id="happyBanner" class="fullText">HAPPY BIRTHDAY</div>
+<div id="roseBanner" class="fullText">ROSE🩷🩷🌹🌹</div><script>
+
+let step=0;
+
+document.getElementById("cube").onclick=function(){
+this.style.display="none";
+next();
+}
+
+function next(){
+
+// HAPPY BIRTHDAY banner
+if(step===0){
+const h=document.getElementById("happyBanner");
+h.classList.add("showText");
+step++;
+setTimeout(()=>{
+h.classList.remove("showText");
+next();
+},2500);
+}
+
+// ROSE banner
+else if(step===1){
+const r=document.getElementById("roseBanner");
+r.classList.add("showText");
+step++;
+setTimeout(()=>{
+r.classList.remove("showText");
+next();
+},2300);
+}
+
+// message
+else if(step===2){
+const m=document.getElementById("message");
+m.style.opacity=1;
+m.innerHTML="Today is your special day ✨";
+step++;
+setTimeout(next,2000);
+}
+
+// rose image
+else if(step===3){
+document.getElementById("rose").classList.add("show");
+step++;
+setTimeout(next,2600);
+}
+
+// cake
+else if(step===4){
+document.getElementById("cake").classList.add("show");
+step++;
+setTimeout(next,2600);
+}
+
+// her photo + confetti
+else if(step===5){
+document.getElementById("girl").classList.add("show");
+document.getElementById("final").style.opacity=1;
+confetti();
+}
+}
+
+function confetti(){
+for(let i=0;i<100;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.width=(6+Math.random()*6)+"px";
+c.style.height=c.style.width;
+c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+c.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(c);
+}
+}
+</script></body>
+</html>
